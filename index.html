@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoDOM · Adaptive storefront lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong><i></i>EvoDOM</strong><a href="https://github.com/burakberber/evodom">GitHub ↗</a></header>
+<main>
+<h1>Ten visitors left. <em>What changes?</em></h1>
+<p>Replay synthetic visits to a coffee shop and see which change the evidence supports.</p>
+<div class="lab">
+<section>
+<label for="scenario">Behavior pattern</label>
+<select id="scenario">
+<option value="delivery">Looking for shipping costs</option>
+<option value="button">Missing the cart button</option>
+<option value="image">Trying to inspect the bag</option>
+<option value="hold">No clear pattern</option>
+</select>
+<div class="line"><b id="count"></b><button id="reset">Reset</button></div>
+<div id="dots"></div>
+<div id="rules"></div>
+<button id="run">Replay 10 exits</button>
+<div aria-live="polite"><h2 id="decision"></h2><span id="reason"></span></div>
+</section>
+<article>
+<div class="line"><b>Storefront preview</b><button id="compare" disabled>Show original</button></div>
+<div id="store">
+<figure aria-label="Product photo of coffee bag"><div class="bag"><small>FIELDWORK</small><div class="sun"></div><strong>Huila</strong><small>COLOMBIA &nbsp; / &nbsp; 250 G</small></div></figure>
+<div class="copy">
+<div class="line"><h2>Huila, Colombia</h2><b>$18</b></div>
+<p>Whole bean · Honey, plum and cacao</p>
+<button id="cart">Add to bag</button>
+<details><summary>Delivery</summary>Free shipping on orders over $35. Otherwise $4.</details>
+</div>
+</div>
+</article>
+</div>
+<footer>Simulation only · No live traffic or orders</footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body></html>
