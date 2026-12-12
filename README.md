@@ -1,5 +1,7 @@
 # BBEST presents EvoDOM
 
+[![Enterprise | Contact BBEST](https://img.shields.io/badge/Enterprise-Contact%20BBEST-175adb)](https://bbestagency.com/)
+
 [MIT licensed](LICENSE) · Copyright © 2026 Burak Berber
 
 **Ten people left your store without buying. What would you change?**
@@ -175,3 +177,15 @@ EvoDOM is released under the [MIT License](LICENSE). The bundled rrweb recorder 
 ## Large-scale conversion analysis
 
 [Export daily Parquet partitions, query S3 with Athena and evaluate a frozen family of randomized trials](cloud/README.md). The Python decision report uses unique assigned members, one-sided Fisher tests and Holm-adjusted p-values.
+
+## EvoDOM Enterprise
+
+Planning a rollout across multiple products or teams? Talk to BBEST about a tailored implementation.
+
+- Customize decision rules for your conversion goals.
+- Connect your analytics stack and build dashboards for your teams.
+- Plan a private cloud or on-premises deployment with dedicated support.
+
+[**Contact BBEST about EvoDOM Enterprise →**](https://bbestagency.com/)
+
+EvoDOM remains available under the [MIT License](LICENSE).
