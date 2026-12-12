@@ -1,0 +1,10 @@
+{
+  "tenant": "acme",
+  "start": "2026-11-01",
+  "end_exclusive": "2026-12-01",
+  "alpha": 0.05,
+  "tests": {
+    "open_description": {"action":"rental_confirmed","min_per_arm":10000,"min_lift_pp":0.5},
+    "show_total": {"action":"rental_confirmed","min_per_arm":10000,"min_lift_pp":0.5}
+  }
+}
