@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvoDOM installation example</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><strong>BBEST presents EvoDOM</strong><a href="./">Lab</a></header>
+<main>
+<h1>Rental offers</h1>
+<p>Start a test, explore an offer and stop to inspect the result. Shared mode stores visit summaries on the local demo server.</p>
+<label><input id="shared" type="checkbox"> Shared mode</label>
+<button id="start">Start test</button>
+<button id="stop" disabled>Stop test</button>
+<button id="restore" disabled>Restore</button>
+<p role="status" id="summary"></p>
+<div id="offers">
+<article data-evodom-item="airport">
+<h2>Airport compact</h2>
+<details><summary>Description</summary>Five seats and automatic transmission.</details>
+<details><summary>Price</summary>$42 per day including airport fees.</details>
+<button data-evodom="cta">Rent now</button>
+</article>
+</div>
+</main>
+<script type="module">
+import { install } from './adaptive.mjs'
+const el = id => document.getElementById(id)
+let lab
+el('start').onclick = () => {
+  lab?.restore()
+  lab = install(el('offers'), {
+    site:'example',
+    shared:el('shared').checked,
+    onChange:count => { el('summary').textContent = count + ' active offer(s)' },
+    onError:() => { el('summary').textContent = 'Shared mode requires the EvoDOM server.' }
+  })
+  el('start').disabled = el('shared').disabled = true
+  el('stop').disabled = false
+}
+el('stop').onclick = () => {
+  const result = lab.stop()
+  el('summary').textContent = result.map(row => row.label + ' · ' + row.action).join(', ')
+  el('stop').disabled = true
+  el('start').disabled = el('shared').disabled = el('restore').disabled = false
+}
+el('restore').onclick = () => {
+  lab.restore()
+  el('restore').disabled = true
+  el('summary').textContent = 'Layout restored'
+}
+</script>
+</body>
+</html>

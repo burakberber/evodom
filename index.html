@@ -9,10 +9,115 @@
 <body>
 <header><strong><i></i>BBEST presents EvoDOM</strong><a href="https://github.com/burakberber/evodom">GitHub ↗</a></header>
 <main>
-<h1>Ten visitors left. <em>What changes?</em></h1>
-<p>Replay synthetic visits to a coffee shop and see which change the evidence supports.</p>
+<h1>What makes people <em>choose?</em></h1>
+<details id="customLab">
+<summary>Try your own HTML or install EvoDOM</summary>
+<p>Choose a static HTML file or load the example. Scripts, styles, links and form submissions are disabled in this local preview.</p>
+<input type="file" accept=".html,.htm" id="htmlFile" aria-label="Choose HTML file">
+<button id="exampleHtml">Load example</button>
+<button id="appendCard" disabled>Add a dynamic offer</button>
+<p id="found" role="status"></p>
+<div id="sandbox" hidden></div>
+<button id="captureHtml" disabled>Record this page</button>
+<button id="restoreHtml" disabled>Restore layout</button>
+<div id="resultHtml" role="status"></div>
+<details><summary>Install on your site</summary>
+<p>Serve the three modules from your own origin. Start after opt-in. Mark each offer with a stable data-evodom-item and use data-evodom="cta" to resolve ambiguous actions.</p>
+<p><a href="./integration.html">Open the installation example</a></p>
+<pre><code>import { install } from './adaptive.mjs'
+const lab = install(document.querySelector('main'), { site: 'my-store' })
+document.querySelector('#stop').onclick = () => console.table(lab.stop())
+document.querySelector('#restore').onclick = () => lab.restore()</code></pre>
+</details>
+</details>
+<div class="lab" id="learning">
+<section>
+<label for="industry">Business</label>
+<select id="industry"><option value="cars">Car rental</option><option value="books">Bookshop</option></select>
+<div id="visitTools">
+<div class="line"><button id="startVisit" disabled>Start recording</button><button id="simulateVisit" disabled>Simulate a visit</button></div>
+<label for="pattern">Simulated behavior</label>
+<select id="pattern">
+<option value="context">Pause over the main button</option>
+<option value="price">Check the price twice</option>
+<option value="description">Read details before clicking</option>
+<option value="placement">Scroll past the action</option>
+</select>
+<p id="visitGuide" role="status">Record a visit on the offer card or try a simulated shopper.</p>
+<button id="togglePreview" hidden>Show original</button>
+</div>
+<label for="historyMode">Across visits</label>
+<select id="historyMode">
+<option value="win">Open description wins · synthetic</option>
+<option value="trial">Readers click more · synthetic</option>
+<option value="flat">No clear improvement · synthetic</option>
+<option value="manual">My local trials</option>
+</select>
+<h2 id="phase"></h2>
+<div id="metrics"></div>
+<p id="explanation"></p>
+<button id="nextVisit">Finish visit and start next</button>
+<button id="clearVisits">Clear local trials</button>
+</section>
+<article>
+<div class="line"><b id="visitLabel"></b><button id="undo">Reset view</button></div>
+<div id="products"></div>
+<div id="offer"></div><div id="trace" aria-live="polite"></div>
+<div id="insight" role="status"></div>
+<div id="comparison"></div>
+</article>
+</div>
+<details id="library"><summary>Explore 20 tactics across 10 contexts</summary>
+<p>Pick a context. Each hypothesis pairs a behavior with a possible change. Test one change at a time.</p>
+<select id="context" aria-label="Experiment context"></select>
+<ol id="ideas"></ol></details>
+<h2>Interest before the click</h2>
+<div class="lab experiment">
+<section>
+<h2>Try the book experiment</h2>
+<p>Move your mouse around the book without clicking. Stay within 64 px of the cover for 1.5 seconds and travel at least 80 px.</p>
+<div class="line"><label for="timeMeter">Active time</label><output id="timeText">0.0 s</output></div>
+<progress id="timeMeter" max="1500" value="0"></progress>
+<div class="line"><label for="pathMeter">Distance moved</label><output id="pathText">0 px</output></div>
+<progress id="pathMeter" max="80" value="0"></progress>
+<p id="feedback" role="status">Waiting for nearby movement.</p>
+<button id="simulate">Simulate a visit</button>
+<button id="restart">Reset trial</button>
+</section>
+<article id="shelf">
+<button id="book" aria-label="Open The Quiet Orbit" aria-expanded="false">
+<span>ORBIT PRESS</span><strong>The Quiet<br>Orbit</strong><i></i><span>ELLA WEST</span>
+</button>
+<div id="pointer" hidden></div>
+<div id="excerpt" hidden><b>The Quiet Orbit</b><p>At dawn the moon slipped out of sight. For the first time in twenty years, the telescope pointed home.</p></div>
+</article>
+</div>
+<div id="film">
+<button id="videoStart">Record screen</button>
+<button id="videoStop" hidden>Stop video</button>
+<a id="saveVideo" hidden>Download video</a>
+<span id="filmStatus" role="status">Optional · Choose this tab to capture a silent video locally.</span>
+<video id="playback" controls playsinline hidden></video>
+</div>
+<h2>Storefront experiments</h2>
+<p>Replay synthetic visits or import a click map to preview a storefront change.</p>
 <div class="lab">
 <section>
+<div id="capture">
+<b>EvoDOM Recorder</b>
+<p>Record clicks inside the storefront. Stop to preview a change or save the JSON.</p>
+<button id="record">Record coffee clicks</button>
+<a hidden id="download" download="evodom.json">Save JSON</a>
+<div id="status" role="status"></div>
+</div>
+<details id="importer">
+<summary>Import CSV or recording JSON</summary>
+<p>Choose an rrweb or EvoDOM recording, or a click map CSV. For CSV, include selector and clicks columns. Optional cart views and visits measure visibility.</p>
+<input type="file" id="file" accept=".csv,.tsv,.json" aria-label="Select CSV or JSON" style="max-width:100%">
+<p><a download href="heatmap.csv">Download sample CSV</a> · <button id="sample" type="button">Try sample</button></p>
+<div role="alert" id="error"></div>
+</details>
+<div id="synthetic">
 <label for="scenario">Behavior pattern</label>
 <select id="scenario">
 <option value="delivery">Looking for shipping costs</option>
@@ -20,6 +125,7 @@
 <option value="image">Trying to inspect the bag</option>
 <option value="hold">No clear pattern</option>
 </select>
+</div>
 <div class="line"><b id="count"></b><button id="reset">Reset</button></div>
 <div id="dots"></div>
 <div id="rules"></div>
@@ -29,17 +135,20 @@
 <article>
 <div class="line"><b>Storefront preview</b><button id="compare" disabled>Show original</button></div>
 <div id="store">
-<figure aria-label="Product photo of coffee bag"><div class="bag"><small>FIELDWORK</small><div class="sun"></div><strong>Huila</strong><small>COLOMBIA &nbsp; / &nbsp; 250 G</small></div></figure>
+<figure data-evodom="image" aria-label="Product photo of coffee bag"><div class="bag"><small>FIELDWORK</small><div class="sun"></div><strong>Huila</strong><small>COLOMBIA &nbsp; / &nbsp; 250 G</small></div></figure>
 <div class="copy">
 <div class="line"><h2>Huila, Colombia</h2><b>$18</b></div>
 <p>Whole bean · Honey, plum and cacao</p>
 <button id="cart">Add to bag</button>
-<details><summary>Delivery</summary>Free shipping on orders over $35. Otherwise $4.</details>
+<details data-evodom="delivery"><summary>Delivery</summary>Free shipping on orders over $35. Otherwise $4.</details>
 </div>
 </div>
 </article>
 </div>
-<footer>Developed by <a href="https://bbestagency.com/">BBEST</a> · Simulation only · No live traffic or orders</footer>
+<footer>Developed by <a href="https://bbestagency.com/">BBEST</a> · Local preview · Files stay in this browser</footer>
 </main>
 <script type="module" src="app.mjs"></script>
+<script type="module" src="book.mjs"></script>
+<script type="module" src="learning.mjs"></script>
+<script type="module" src="custom.mjs"></script>
 </body></html>
