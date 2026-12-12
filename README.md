@@ -10,7 +10,7 @@ Back in 2010, I was doing this by hand on a content management forum. I watched 
 
 I kept coming back to one question. How much of that loop could a website do for itself?
 
-BBEST developed EvoDOM to explore that question. A small JavaScript engine inspects a storefront, scores behavioral signals and previews one reversible change. Sometimes it leaves the page alone.
+[BBEST](https://bbestagency.com/) developed EvoDOM to explore that question. A small JavaScript engine inspects a storefront, scores behavioral signals and previews one reversible change. Sometimes it leaves the page alone.
 
 ## Run the same ten exits four ways
 
