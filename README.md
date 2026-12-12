@@ -163,3 +163,15 @@ Local analysis is the default. To test learning across visits, run node server.m
 ## License
 
 EvoDOM is released under the [MIT License](LICENSE). The bundled rrweb recorder carries its own [MIT copyright and permission notice](rrweb-LICENSE.txt).
+
+## SaaS navigation
+
+[Collect member journeys](journeys.md) with named screens and actions, active time and application-confirmed outcomes. The optional authenticated adapter stores ordered events independently of the storefront experiments.
+
+## Analytics connections
+
+[Compare GA4, saved Looker reports and Looker Studio CSV exports](sources.md) with observed navigation depth and member reach. Run the read-only Python command alongside the journey database.
+
+## Large-scale conversion analysis
+
+[Export daily Parquet partitions, query S3 with Athena and evaluate a frozen family of randomized trials](cloud/README.md). The Python decision report uses unique assigned members, one-sided Fisher tests and Holm-adjusted p-values.

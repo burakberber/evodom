@@ -1,0 +1,14 @@
+{
+  "tenant": "acme",
+  "database": "../journeys.sqlite",
+  "start": "2026-11-01",
+  "end": "2026-11-30",
+  "timezone": "Europe/Istanbul",
+  "mapping": {"/": "home", "/reports": "reports", "/reports/sales": "sales"},
+  "sources": {
+    "analytics": {"type": "ga4", "property": "123456789", "tenant_dimension": "customEvent:workspace"},
+    "saved_look": {"type": "looker", "base": "https://example.looker.com", "look": 42,
+                   "screen": "events.page_path", "views": "events.views"},
+    "studio": {"type": "csv", "file": "../chart.csv", "screen": "Page path", "views": "Views"}
+  }
+}
