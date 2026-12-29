@@ -12,6 +12,10 @@ In the demo, choose **Car rental** and press **Simulate a visit**. Select **Show
 
 GitHub Pages runs the browser experiments. For shared visit history and the independent Python report, follow [Learn across visits](#learn-across-visits).
 
+## Data science and data engineering
+
+[Compare experiment budgets](https://burakberber.github.io/ab-testing.html) or [try the SQL denominator example](https://burakberber.github.io/conversion-sql.html). The pipeline exports SQLite events to Parquet for Athena SQL queries. A separate Python analysis uses the assignment list to keep visitors with no recorded events in the comparison.
+
 ## Plan UX experiments under a fixed budget
 
 [Open the experiment planner](https://burakberber.github.io/evodom/#library) · [Review the tests](planner.test.mjs)
@@ -22,7 +26,7 @@ With the example weights and five effort points, the shortlist covers **23 of 26
 
 Across 60 synthetic cases (six priority profiles × ten budgets), the search improved coverage in 13 and tied in 47. An independent exact calculation confirmed the best coverage in all 60 cases. Run `node --test planner.test.mjs` to reproduce the comparison. This measures planning coverage only. The feature leaves visitor assignments, trial thresholds and live layouts untouched.
 
-[Follow Burak on GitHub](https://github.com/burakberber) for new experiments. To suggest a test, [open an issue](https://github.com/burakberber/evodom/issues/new) with the context, budget and priorities. Please omit visitor data.
+To suggest a test, [open an issue](https://github.com/burakberber/evodom/issues/new) with the context, budget and priorities. Please omit visitor data.
 
 ## An idea that started in 2010
 
