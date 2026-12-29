@@ -168,8 +168,9 @@ Open **Try your own HTML or install EvoDOM** and select
 **Load example**. Click **Add a dynamic offer** to see how
 EvoDOM detects newly added content without a page refresh.
 
-This is particularly useful for testing dynamically loaded
-product cards, promotional offers and interactive storefronts.
+Before recording, check that a **Weekend pass** card appears and the
+eligible offer count increases from 1 to 2. Select **Load example**
+again to reset the preview to the original offer.
 
 ## License
 
