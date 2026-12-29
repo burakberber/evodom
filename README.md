@@ -1,4 +1,4 @@
-# BBEST presents EvoDOM
+# EvoDOM · Storefront UX experiments by BBEST
 
 [![Enterprise | Contact BBEST](https://img.shields.io/badge/Enterprise-Contact%20BBEST-175adb)](https://bbestagency.com/)
 
@@ -11,6 +11,18 @@
 In the demo, choose **Car rental** and press **Simulate a visit**. Select **Show original** to compare the two layouts. To test your own page, open **Try your own HTML or install EvoDOM**.
 
 GitHub Pages runs the browser experiments. For shared visit history and the independent Python report, follow [Learn across visits](#learn-across-visits).
+
+## Plan UX experiments under a fixed budget
+
+[Open the experiment planner](https://burakberber.github.io/evodom/#library) · [Review the tests](planner.test.mjs)
+
+We added a budget-aware search to the library of 20 storefront tactics. Set an effort budget and weight five shopper needs. The planner tries different combinations, favors choices that worked in earlier rounds and keeps the strongest shortlist found. It counts each covered need only once. Use the list to decide what to test one change at a time.
+
+With the example weights and five effort points, the shortlist covers **23 of 26 priority points**. Picking the highest immediate gain per point covers 22. The context changes the wording of the suggestions. The costs and weights are illustrative and can be inspected in [the planner](planner.mjs).
+
+Across 60 synthetic cases (six priority profiles × ten budgets), the search improved coverage in 13 and tied in 47. An independent exact calculation confirmed the best coverage in all 60 cases. Run `node --test planner.test.mjs` to reproduce the comparison. This measures planning coverage only. The feature leaves visitor assignments, trial thresholds and live layouts untouched.
+
+[Follow Burak on GitHub](https://github.com/burakberber) for new experiments. To suggest a test, [open an issue](https://github.com/burakberber/evodom/issues/new) with the context, budget and priorities. Please omit visitor data.
 
 ## An idea that started in 2010
 

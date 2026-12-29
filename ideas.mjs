@@ -1,3 +1,4 @@
+import {categories, defaults, catalog, plan} from './planner.mjs'
 const contexts = [
   'Rental deposit','Airport pickup','Mileage allowance','Fuel policy','Insurance excess',
   'Book sample','Edition details','Delivery time','Return policy','Audiobook duration'
@@ -24,13 +25,63 @@ const hypotheses = [
   ['Repeated scrolling between price and terms','Place related costs next to the total'],
   ['Visitors leave after reading','Test a contextual next step below the section']
 ]
-const select = document.getElementById('context')
+const get = id => document.getElementById(id)
+const select = get('context')
 for (const context of contexts) select.add(new Option(context,context))
-select.onchange = () => {
-  document.getElementById('ideas').replaceChildren(...hypotheses.map(([signal,action]) => {
-    const li = document.createElement('li')
-    li.textContent = signal + ' · ' + action + ' for ' + select.value.toLowerCase() + '.'
-    return li
-  }))
+const inputs=categories.map((name,i)=>{
+  const label=document.createElement('label')
+  const input=document.createElement('input')
+  input.type='range'
+  input.min=0
+  input.max=10
+  input.value=defaults[i]
+  input.oninput=update
+  const caption=document.createElement('span')
+  caption.textContent=name
+  label.append(caption,input,document.createElement('output'))
+  get('weights').append(label)
+  return input
+})
+function tactic(id) {
+  const [signal,action]=hypotheses[id]
+  const {cost,mask}=catalog[id]
+  const item=document.createElement('li')
+  item.textContent=signal+' · '+action+' for '+select.value.toLowerCase()+'.'
+  const meta=document.createElement('small')
+  meta.textContent=cost+(cost===1?' pt · ':' pts · ')+categories.filter((_,i)=>mask&(1<<i)).join(' + ')
+  item.append(meta)
+  return item
+}
+function update(){
+  const weights=inputs.map(input=>{
+    input.nextElementSibling.textContent=input.value
+    return input.valueAsNumber
+  })
+  const budget=get('budget').valueAsNumber
+  get('budgetValue').textContent=budget
+  const r=plan(weights,budget)
+  get('shortlist').replaceChildren(...r.ids.map(tactic))
+  get('planResult').textContent=r.ids.length?
+    r.score+' / '+r.possible+' priority points · '+r.cost+' / '+budget+' effort':
+    r.possible?'No matching tactic fits this budget.':'Set at least one priority above zero.'
+  get('planNote').textContent=r.ids.length?
+    'Choosing the highest immediate gain per effort point covers '+r.baseline.score+' priority points.':''
+}
+select.onchange=()=>{
+  get('ideas').replaceChildren(...catalog.map(({id})=>tactic(id)))
+  update()
+}
+get('budget').oninput=update
+get('resetPlan').onclick=()=>{
+  inputs.forEach((input,i)=>input.value=defaults[i])
+  get('budget').value=5
+  select.selectedIndex=0
+  select.onchange()
 }
 select.onchange()
+function reveal(){
+  if(location.hash==='#library')get('library').open=true
+}
+addEventListener('hashchange',reveal)
+document.querySelector('a[href="#library"]').addEventListener('click',()=>get('library').open=true)
+reveal()
