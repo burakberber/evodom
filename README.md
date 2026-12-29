@@ -162,6 +162,16 @@ Use article, section, li, .card, .product or .offer for a card. English and Turk
 
 Local analysis is the default. To test learning across visits, run node server.mjs and select Shared mode in the integration example. For your own deployment, supply same-origin POST /visit and /finish endpoints and set shared:true after opt-in. Only explicit site and item keys participate. Use letters, digits, hyphens and underscores (48 characters for site, 80 for item). Only numeric and boolean summaries plus an assignment identifier are submitted on stop. The initial assignment uses the item key. No HTML or cursor paths are submitted. The loopback demo server is intended for local testing. A public deployment needs tenant isolation and authenticated ingestion.
 
+## Test dynamic content
+
+Open **Try your own HTML or install EvoDOM** and select
+**Load example**. Click **Add a dynamic offer** to see how
+EvoDOM detects newly added content without a page refresh.
+
+Before recording, check that a **Weekend pass** card appears and the
+eligible offer count increases from 1 to 2. Select **Load example**
+again to reset the preview to the original offer.
+
 ## License
 
 EvoDOM is released under the [MIT License](LICENSE). The bundled rrweb recorder carries its own [MIT copyright and permission notice](rrweb-LICENSE.txt).
