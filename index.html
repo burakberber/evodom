@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBEST presents EvoDOM · Adaptive storefront lab</title>
+<title>EvoDOM | Storefront UX experiments and A/B test planning</title>
+<meta name="description" content="Explore click and scroll signals, preview reversible storefront changes and plan UX experiments under an effort budget. Try EvoDOM in your browser.">
+<link rel="canonical" href="https://burakberber.github.io/evodom/">
+<meta property="og:title" content="EvoDOM · Interactive storefront experiments">
+<meta property="og:description" content="Choose what to test next with 20 UX tactics, an effort budget and a transparent coverage score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burakberber.github.io/evodom/">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><strong><i></i>BBEST presents EvoDOM</strong><a href="https://github.com/burakberber/evodom">GitHub ↗</a></header>
 <main>
 <h1>What makes people <em>choose?</em></h1>
+<p>EvoDOM helps you preview storefront changes and <a href="#library">plan UX experiments</a> with a fixed effort budget.</p>
 <details id="customLab">
 <summary>Try your own HTML or install EvoDOM</summary>
 <p>Choose a static HTML file or load the example. Scripts, styles, links and form submissions are disabled in this local preview.</p>
@@ -67,10 +74,26 @@ document.querySelector('#restore').onclick = () => lab.restore()</code></pre>
 <div id="comparison"></div>
 </article>
 </div>
-<details id="library"><summary>Explore 20 tactics across 10 contexts</summary>
+<details id="library"><summary>Experiment planner · 20 tactics across 10 contexts</summary>
 <p>Pick a context. Each hypothesis pairs a behavior with a possible change. Test one change at a time.</p>
 <select id="context" aria-label="Experiment context"></select>
-<ol id="ideas"></ol></details>
+<div id="planning">
+<div>
+<label for="budget">Effort budget · <output id="budgetValue"></output> points</label>
+<input id="budget" type="range" min="1" max="10" value="5">
+<p>Set each priority from 0 to 10. Start with the example weights or use your own observations.</p>
+<div id="weights"></div>
+<button type="button" id="resetPlan">Reset example</button>
+</div>
+<div id="proposal">
+<h3>Suggested tests</h3>
+<output id="planResult" aria-live="polite"></output>
+<ol id="shortlist"></ol>
+<p id="planNote"></p>
+</div>
+</div>
+<p>Each priority counts once. Costs and category labels are estimates. Scores describe coverage of your priorities, not predicted sales. No visitor assignments change.</p>
+<details><summary>Browse all tactics and costs</summary><ol id="ideas"></ol></details></details>
 <h2>Interest before the click</h2>
 <div class="lab experiment">
 <section>
@@ -152,7 +175,7 @@ document.querySelector('#restore').onclick = () => lab.restore()</code></pre>
 </div>
 <a href="https://bbestagency.com/" target="_blank" rel="noopener noreferrer">Get Enterprise Access <span aria-hidden="true">↗</span></a>
 </aside>
-<footer>Developed by <a href="https://bbestagency.com/">BBEST</a> · Local preview · Files stay in this browser</footer>
+<footer><a href="https://github.com/burakberber">Follow Burak’s projects on GitHub</a> · Developed by <a href="https://bbestagency.com/">BBEST</a> · Local preview · Files stay in this browser</footer>
 </main>
 <script type="module" src="app.mjs"></script>
 <script type="module" src="book.mjs"></script>

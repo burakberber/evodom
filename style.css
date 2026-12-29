@@ -119,3 +119,17 @@ td,th {padding:6px;border-bottom:1px solid #ddd}
 #customLab pre {white-space:pre-wrap;overflow-wrap:anywhere}
 #sandbox {max-height:420px;overflow:auto;padding:10px 0}
 #captureHtml {background:#175adb;color:white}
+#library>summary {font-size:19px;font-weight:700;cursor:pointer}
+#planning {display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+#planning input {width:100%;min-width:0;accent-color:#175adb;margin:0}
+#weights label {display:grid;grid-template-columns:1.35fr 1fr 24px;align-items:center;gap:10px;margin:12px 0;font-size:14px}
+#weights output {text-align:right}
+#proposal {padding:20px;background:#eff5ff;border-radius:14px}
+#proposal h3 {margin:0 0 6px}
+#planResult {color:#154da7;font-weight:bold}
+#library li {margin-bottom:12px}
+#library small {display:block;color:#536174}
+#library ol {padding-left:22px}
+#library input[type=range] {height:28px}
+#library {scroll-margin-top:16px}
+@media(max-width:700px){#planning{grid-template-columns:1fr}#library{padding:14px}}
